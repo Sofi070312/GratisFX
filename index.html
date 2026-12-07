@@ -110,6 +110,16 @@ footer p{max-width:80ch;margin-bottom:8px}
 .g{background:linear-gradient(90deg,var(--brass),var(--mint));-webkit-background-clip:text;background-clip:text;color:transparent}
 .logo{display:block;width:120px;margin:0 0 10px;mix-blend-mode:screen}
 .av{border-radius:50%;object-fit:cover;flex:none}
+.vlink{display:inline-flex;align-items:center;gap:6px;margin-left:10px;vertical-align:middle;font:600 .74rem var(--sans);color:var(--brass2);background:rgba(59,226,122,.1);border:1px solid var(--line);border-radius:999px;padding:4px 11px;cursor:pointer}
+.vlink::before{content:"";border-left:7px solid currentColor;border-top:5px solid transparent;border-bottom:5px solid transparent}
+.vlink:hover{border-color:var(--brass)}
+.vlink:focus-visible,.mclose:focus-visible{outline:3px solid var(--brass2);outline-offset:2px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.85);display:grid;place-items:center;z-index:50;padding:16px}
+.modal[hidden]{display:none}
+.mbox{position:relative;width:min(720px,100%)}
+.mbox video{width:100%;max-height:78vh;border-radius:10px;background:#000;display:block}
+.mbox iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:10px;background:#000;display:block}
+.mclose{position:absolute;right:0;top:-42px;background:none;border:1px solid var(--line);color:var(--paper);width:34px;height:34px;border-radius:50%;font-size:1.3rem;line-height:1;cursor:pointer}
 .langbar .wrap{display:flex;justify-content:flex-end;gap:4px;padding-top:8px;padding-bottom:0}
 .langbar button{background:none;border:1px solid var(--line);color:var(--mute);font:700 .75rem var(--sans);padding:4px 10px;border-radius:999px;cursor:pointer}
 .langbar button[aria-pressed="true"]{border-color:var(--brass);color:var(--brass2)}
@@ -240,9 +250,12 @@ footer p{max-width:80ch;margin-bottom:8px}
     <img class="logo" data-logo alt="GratisFX">
     <p><b>Advertencia de riesgo.</b> Operar con CFDs, forex, oro y crypto conlleva un alto nivel de riesgo y puede no ser adecuado para todos. Puedes perder parte o todo tu capital. Los resultados pasados no garantizan resultados futuros.</p>
     <p>Las señales son informativas y no constituyen asesoría financiera. Tú decides si operas, bajo tu responsabilidad. Verifica que el servicio esté disponible en tu país.</p>
+    <p><b>Síguenos:</b> <a data-link="instagram" target="_blank" rel="noopener">Instagram</a> &nbsp;|&nbsp; <a data-link="tiktok" target="_blank" rel="noopener">TikTok</a></p>
     <p><a data-link="terms" target="_blank" rel="noopener">Términos</a> &nbsp;|&nbsp; <a data-link="privacy" target="_blank" rel="noopener">Privacidad</a> &nbsp;|&nbsp; <span data-brand>GratisFX</span></p>
   </div>
 </footer>
+
+<div id="vmodal" class="modal" hidden role="dialog" aria-modal="true"><div class="mbox"><button type="button" class="mclose" data-close aria-label="Cerrar">&times;</button><div id="vbox"></div></div></div>
 
 <script>
 /* ===== CONFIGURACIÓN: edita aquí ===== */
@@ -254,10 +267,12 @@ var CONFIG = {
     broker:  "https://vc.cabinet.oneroyal.com/links/go/17180",
     bot:     "#",   // https://t.me/NombreDelBot?start=web
     terms:   "#",
-    privacy: "#"
+    privacy: "#",
+    instagram: "https://www.instagram.com/gratisfx.vip",
+    tiktok:    "https://www.tiktok.com/@gratisfx.vip"
   },
   /* Videos por paso: pega la URL de incrustación (YouTube: https://www.youtube.com/embed/ID). Vacío = sin video */
-  videos: { s1: "", s2: "", s3: "" },
+  videos: { s1: "paso1.mp4", s2: "", s3: "" },
   tiers: [
     { es:{name:"Señales GRATIS", dep:"Incluido para todos", items:["Canal de señales en Telegram","Oro, divisas, bolsa y crypto"], badge:"Incluido"},
       en:{name:"FREE signals", dep:"Included for everyone", items:["Telegram signals channel","Gold, forex, stocks and crypto"], badge:"Included"} },
@@ -276,8 +291,8 @@ document.querySelectorAll("[data-link]").forEach(function(a){ a.href = CONFIG.li
 
 /* ===== Idiomas ===== */
 var lang = "es";
-var EN = {"Inicio": "Home", "Pasos": "Steps", "Herramientas": "Tools", "Info": "Info", "Oro, divisas, bolsa y crypto. Únete al canal de Telegram y recibe señales para operar el mercado que más te guste.": "Gold, forex, stocks and crypto. Join the Telegram channel and get signals to trade the market you like best.", "Oro": "Gold", "Divisas": "Forex", "Bolsa": "Stocks", "Crypto": "Crypto", "Quiero mi acceso GRATIS": "I want my FREE access", "Ver más herramientas": "See more tools", "Canal de señales GratisFX": "GratisFX signals channel", "Señal nueva": "New signal", "Activo:": "Asset:", "Operación:": "Trade:", "Entrada: zona indicada": "Entry: indicated zone", "Stop loss: nivel indicado": "Stop loss: indicated level", "Take profit: 1 y 2 indicados": "Take profit: 1 and 2 indicated", "Formato de ejemplo, sin valores reales. No es una recomendación.": "Example format, no real values. Not a recommendation.", "1. Crea tu cuenta": "1. Create your account", "En el broker aliado": "At our partner broker", "2. Fondea tu cuenta": "2. Fund your account", "Con el saldo que quieras operar": "With the balance you want to trade", "3. Recibe tu acceso GRATIS": "3. Get your FREE access", "Al canal de Telegram": "To the Telegram channel", "Tu acceso GRATIS en 3 pasos": "Your FREE access in 3 steps", "Sigue el orden. Valentina, en Telegram, revisa tu cuenta y te abre la puerta del grupo.": "Follow the order. Valentina, on Telegram, checks your account and opens the group for you.", "Crea tu cuenta": "Create your account", "Regístrate en el broker con nuestro enlace. Si ya tienes una cuenta, pasa directo al paso 2.": "Sign up with the broker using our link. If you already have an account, go straight to step 2.", "Crear mi cuenta": "Create my account", "Fondea tu cuenta": "Fund your account", "Carga saldo en tu cuenta de trading para empezar a operar. Ese saldo queda en tu cuenta, no es un pago a nosotros.": "Add funds to your trading account to start trading. That balance stays in your account; it is not a payment to us.", "Ya creé mi cuenta y cargué saldo.": "I created my account and added funds.", "Recibe tu acceso GRATIS": "Get your FREE access", "Valentina, nuestra asistente en Telegram, valida tu cuenta y te da acceso al grupo de señales. Si tu cuenta aún no está vinculada a nuestro perfil, te enviará las indicaciones y un documento para trasladarla.": "Valentina, our Telegram assistant, validates your account and gives you access to the signals group. If your account is not yet linked to our profile, she will send you the instructions and a document to transfer it.", "Obtener mi acceso GRATIS": "Get my FREE access", "Marca la casilla del paso 2 para activar este botón.": "Tick the box in step 2 to activate this button.", "Desbloquea más herramientas": "Unlock more tools", "Las señales son GRATIS para todos. Con más saldo en tu cuenta puedes sumar herramientas extra.": "Signals are FREE for everyone. With a larger balance in your account you can add extra tools.", "Sobre el broker aliado": "About our partner broker", ", fundado en 2006. Opera a través de entidades autorizadas en distintas jurisdicciones:": ", founded in 2006. It operates through authorized entities in different jurisdictions:", "Royal Financial Trading (Cy) Ltd, regulada por CySEC (Chipre), licencia 312/16.": "Royal Financial Trading (Cy) Ltd, regulated by CySEC (Cyprus), license 312/16.", "Royal Financial Trading Pty Ltd, regulada por ASIC (Australia), licencia 420268.": "Royal Financial Trading Pty Ltd, regulated by ASIC (Australia), license 420268.", "Royal CM Limited, regulada por VFSC (Vanuatu), licencia 700284.": "Royal CM Limited, regulated by VFSC (Vanuatu), license 700284.", "La entidad que atiende tu cuenta y la protección que aplica dependen de tu país de residencia. Confírmalo con el broker al abrir tu cuenta.": "The entity that serves your account and the protection that applies depend on your country of residence. Confirm it with the broker when you open your account.", "Preguntas frecuentes": "Frequently asked questions", "¿Qué mercados cubren las señales?": "Which markets do the signals cover?", "Oro, divisas, bolsa y crypto. Tú eliges qué operar.": "Gold, forex, stocks and crypto. You choose what to trade.", "¿El acceso a las señales es gratis?": "Is access to the signals free?", "Sí. No pagas membresía por el canal. Solo necesitas tu propia cuenta de trading con saldo, que es donde operas.": "Yes. You pay no membership for the channel. You only need your own funded trading account, which is where you trade.", "¿Qué pasa si ya tengo cuenta en este broker?": "What if I already have an account with this broker?", "Pasa directo al paso 2. En el paso 3, Valentina valida tu cuenta; si aún no está vinculada a nuestro perfil, te envía las indicaciones y un documento para trasladarla, y luego recibes tu acceso.": "Go straight to step 2. In step 3, Valentina validates your account; if it is not yet linked to our profile, she sends you the instructions and a document to transfer it, and then you get your access.", "¿Cuánto tarda la validación?": "How long does validation take?", "Valentina revisa tu cuenta apenas se la envías. Si hay una demora, te lo indica en el mismo chat.": "Valentina checks your account as soon as you send it. If there is a delay, she lets you know in the same chat.", "¿Puedo perder dinero?": "Can I lose money?", "Sí. Operar en mercados financieros conlleva un alto riesgo y puedes perder parte o todo tu capital. Las señales no garantizan resultados.": "Yes. Trading financial markets involves high risk and you can lose part or all of your capital. Signals do not guarantee results.", "Advertencia de riesgo.": "Risk warning.", "Operar con CFDs, forex, oro y crypto conlleva un alto nivel de riesgo y puede no ser adecuado para todos. Puedes perder parte o todo tu capital. Los resultados pasados no garantizan resultados futuros.": "Trading CFDs, forex, gold and crypto carries a high level of risk and may not be suitable for everyone. You can lose part or all of your capital. Past results do not guarantee future results.", "Las señales son informativas y no constituyen asesoría financiera. Tú decides si operas, bajo tu responsabilidad. Verifica que el servicio esté disponible en tu país.": "Signals are informational and do not constitute financial advice. You decide whether to trade, at your own responsibility. Check that the service is available in your country.", "Términos": "Terms", "Privacidad": "Privacy"};
-var UI = {"es": {"on": "Listo. Abre Telegram y habla con Valentina.", "off": "Marca la casilla del paso 2 para activar este botón.", "vshow": "Ver video de este paso", "vhide": "Ocultar video", "vtitle": "Video del paso", "nav": "Secciones"}, "en": {"on": "Ready. Open Telegram and talk to Valentina.", "off": "Tick the box in step 2 to activate this button.", "vshow": "Watch this step's video", "vhide": "Hide video", "vtitle": "Step video", "nav": "Sections"}};
+var EN = {"Inicio": "Home", "Pasos": "Steps", "Herramientas": "Tools", "Info": "Info", "Oro, divisas, bolsa y crypto. Únete al canal de Telegram y recibe señales para operar el mercado que más te guste.": "Gold, forex, stocks and crypto. Join the Telegram channel and get signals to trade the market you like best.", "Oro": "Gold", "Divisas": "Forex", "Bolsa": "Stocks", "Crypto": "Crypto", "Quiero mi acceso GRATIS": "I want my FREE access", "Ver más herramientas": "See more tools", "Canal de señales GratisFX": "GratisFX signals channel", "Señal nueva": "New signal", "Activo:": "Asset:", "Operación:": "Trade:", "Entrada: zona indicada": "Entry: indicated zone", "Stop loss: nivel indicado": "Stop loss: indicated level", "Take profit: 1 y 2 indicados": "Take profit: 1 and 2 indicated", "Formato de ejemplo, sin valores reales. No es una recomendación.": "Example format, no real values. Not a recommendation.", "1. Crea tu cuenta": "1. Create your account", "En el broker aliado": "At our partner broker", "2. Fondea tu cuenta": "2. Fund your account", "Con el saldo que quieras operar": "With the balance you want to trade", "3. Recibe tu acceso GRATIS": "3. Get your FREE access", "Al canal de Telegram": "To the Telegram channel", "Tu acceso GRATIS en 3 pasos": "Your FREE access in 3 steps", "Sigue el orden. Valentina, en Telegram, revisa tu cuenta y te abre la puerta del grupo.": "Follow the order. Valentina, on Telegram, checks your account and opens the group for you.", "Crea tu cuenta": "Create your account", "Regístrate en el broker con nuestro enlace. Si ya tienes una cuenta, pasa directo al paso 2.": "Sign up with the broker using our link. If you already have an account, go straight to step 2.", "Crear mi cuenta": "Create my account", "Fondea tu cuenta": "Fund your account", "Carga saldo en tu cuenta de trading para empezar a operar. Ese saldo queda en tu cuenta, no es un pago a nosotros.": "Add funds to your trading account to start trading. That balance stays in your account; it is not a payment to us.", "Ya creé mi cuenta y cargué saldo.": "I created my account and added funds.", "Recibe tu acceso GRATIS": "Get your FREE access", "Valentina, nuestra asistente en Telegram, valida tu cuenta y te da acceso al grupo de señales. Si tu cuenta aún no está vinculada a nuestro perfil, te enviará las indicaciones y un documento para trasladarla.": "Valentina, our Telegram assistant, validates your account and gives you access to the signals group. If your account is not yet linked to our profile, she will send you the instructions and a document to transfer it.", "Obtener mi acceso GRATIS": "Get my FREE access", "Marca la casilla del paso 2 para activar este botón.": "Tick the box in step 2 to activate this button.", "Desbloquea más herramientas": "Unlock more tools", "Las señales son GRATIS para todos. Con más saldo en tu cuenta puedes sumar herramientas extra.": "Signals are FREE for everyone. With a larger balance in your account you can add extra tools.", "Sobre el broker aliado": "About our partner broker", ", fundado en 2006. Opera a través de entidades autorizadas en distintas jurisdicciones:": ", founded in 2006. It operates through authorized entities in different jurisdictions:", "Royal Financial Trading (Cy) Ltd, regulada por CySEC (Chipre), licencia 312/16.": "Royal Financial Trading (Cy) Ltd, regulated by CySEC (Cyprus), license 312/16.", "Royal Financial Trading Pty Ltd, regulada por ASIC (Australia), licencia 420268.": "Royal Financial Trading Pty Ltd, regulated by ASIC (Australia), license 420268.", "Royal CM Limited, regulada por VFSC (Vanuatu), licencia 700284.": "Royal CM Limited, regulated by VFSC (Vanuatu), license 700284.", "La entidad que atiende tu cuenta y la protección que aplica dependen de tu país de residencia. Confírmalo con el broker al abrir tu cuenta.": "The entity that serves your account and the protection that applies depend on your country of residence. Confirm it with the broker when you open your account.", "Preguntas frecuentes": "Frequently asked questions", "¿Qué mercados cubren las señales?": "Which markets do the signals cover?", "Oro, divisas, bolsa y crypto. Tú eliges qué operar.": "Gold, forex, stocks and crypto. You choose what to trade.", "¿El acceso a las señales es gratis?": "Is access to the signals free?", "Sí. No pagas membresía por el canal. Solo necesitas tu propia cuenta de trading con saldo, que es donde operas.": "Yes. You pay no membership for the channel. You only need your own funded trading account, which is where you trade.", "¿Qué pasa si ya tengo cuenta en este broker?": "What if I already have an account with this broker?", "Pasa directo al paso 2. En el paso 3, Valentina valida tu cuenta; si aún no está vinculada a nuestro perfil, te envía las indicaciones y un documento para trasladarla, y luego recibes tu acceso.": "Go straight to step 2. In step 3, Valentina validates your account; if it is not yet linked to our profile, she sends you the instructions and a document to transfer it, and then you get your access.", "¿Cuánto tarda la validación?": "How long does validation take?", "Valentina revisa tu cuenta apenas se la envías. Si hay una demora, te lo indica en el mismo chat.": "Valentina checks your account as soon as you send it. If there is a delay, she lets you know in the same chat.", "¿Puedo perder dinero?": "Can I lose money?", "Sí. Operar en mercados financieros conlleva un alto riesgo y puedes perder parte o todo tu capital. Las señales no garantizan resultados.": "Yes. Trading financial markets involves high risk and you can lose part or all of your capital. Signals do not guarantee results.", "Advertencia de riesgo.": "Risk warning.", "Operar con CFDs, forex, oro y crypto conlleva un alto nivel de riesgo y puede no ser adecuado para todos. Puedes perder parte o todo tu capital. Los resultados pasados no garantizan resultados futuros.": "Trading CFDs, forex, gold and crypto carries a high level of risk and may not be suitable for everyone. You can lose part or all of your capital. Past results do not guarantee future results.", "Las señales son informativas y no constituyen asesoría financiera. Tú decides si operas, bajo tu responsabilidad. Verifica que el servicio esté disponible en tu país.": "Signals are informational and do not constitute financial advice. You decide whether to trade, at your own responsibility. Check that the service is available in your country.", "Síguenos:": "Follow us:", "Términos": "Terms", "Privacidad": "Privacy"};
+var UI = {"es": {"on": "Listo. Abre Telegram y habla con Valentina.", "off": "Marca la casilla del paso 2 para activar este botón.", "vshow": "Ver video de este paso", "vhide": "Ocultar video", "vtitle": "Video del paso", "nav": "Secciones", "close": "Cerrar"}, "en": {"on": "Ready. Open Telegram and talk to Valentina.", "off": "Tick the box in step 2 to activate this button.", "vshow": "Watch this step's video", "vhide": "Hide video", "vtitle": "Step video", "nav": "Sections", "close": "Close"}};
 var H1 = {"es": "Señales <span class=\"g\">GRATIS</span> para operar lo que tú elijas", "en": "<span class=\"g\">FREE</span> signals to trade whatever you choose"};
 function dirTxt(x){ return lang === "es" ? x : (x === "Compra" ? "Buy" : "Sell"); }
 function setLang(l){
@@ -288,6 +303,7 @@ function setLang(l){
   document.querySelector("nav").setAttribute("aria-label", UI[lang].nav);
   document.querySelectorAll("[data-lang]").forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-lang") === lang ? "true" : "false"); });
   renderTiers();
+  document.querySelector("[data-close]").setAttribute("aria-label", UI[lang].close);
   var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, { acceptNode: function(n){
     var p = n.parentNode;
     if (!p || /^(SCRIPT|STYLE)$/.test(p.nodeName) || p.closest("[data-h]")) return NodeFilter.FILTER_REJECT;
@@ -350,25 +366,25 @@ ok.addEventListener("change", function(){
   hint.textContent = ok.checked ? UI[lang].on : UI[lang].off;
 });
 
-/* Videos por paso (solo aparecen si pones la URL en CONFIG.videos) */
-document.querySelectorAll(".vid").forEach(function(c){
-  var url = CONFIG.videos[c.getAttribute("data-v")];
-  if (!url) return;
-  var b = document.createElement("button");
-  b.className = "vbtn"; b.type = "button"; b.textContent = UI[lang].vshow;
-  var open = false;
-  b.addEventListener("click", function(){
-    open = !open;
-    c.querySelectorAll(".ratio").forEach(function(r){ r.remove(); });
-    if (open) {
-      var r = document.createElement("div"); r.className = "ratio";
-      r.innerHTML = "<iframe src='" + url + "' title='" + UI[lang].vtitle + "' allow='accelerometer; autoplay; encrypted-media; picture-in-picture' allowfullscreen></iframe>";
-      c.appendChild(r);
-    }
-    b.dataset.open = open ? "1" : "0"; b.textContent = open ? UI[lang].vhide : UI[lang].vshow;
-  });
-  c.appendChild(b);
+/* Videos por paso: botón pequeño junto al título que abre un reproductor (CONFIG.videos) */
+var vmodal = document.getElementById("vmodal"), vbox = document.getElementById("vbox");
+function openVideo(url){
+  vbox.innerHTML = /\.mp4($|\?)/i.test(url)
+    ? "<video src='" + url + "' controls playsinline autoplay></video>"
+    : "<iframe src='" + url + "' title='Video' allow='autoplay; encrypted-media; picture-in-picture' allowfullscreen></iframe>";
+  vmodal.hidden = false;
+}
+function closeVideo(){ vbox.innerHTML = ""; vmodal.hidden = true; }
+vmodal.addEventListener("click", function(e){ if (e.target === vmodal || e.target.hasAttribute("data-close")) closeVideo(); });
+document.addEventListener("keydown", function(e){ if (e.key === "Escape") closeVideo(); });
+["s1","s2","s3"].forEach(function(k){
+  var url = CONFIG.videos[k]; if (!url) return;
+  var h = document.querySelector("#" + k + " h3");
+  var b = document.createElement("button"); b.type = "button"; b.className = "vlink"; b.textContent = "Video tutorial";
+  b.addEventListener("click", function(){ openVideo(url); });
+  h.appendChild(b);
 });
+
 /* Idioma inicial: el guardado, o el principal */
 var saved = null; try { saved = localStorage.getItem("gfx_lang"); } catch(e) {}
 setLang(saved || (CONFIG.autoDetect && /^en/i.test(navigator.language || "") ? "en" : CONFIG.lang));
